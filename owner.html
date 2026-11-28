@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Velvet Crumbs Owner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120a0a;--bg-2:#1b0f0e;--rose:#e8a892;--gold:#d6b07a;--cream:#f5ece1;--muted:rgba(245,236,225,.64);--faint:rgba(245,236,225,.4);--line:rgba(245,236,225,.12);--ok:#9ed3a5;--bad:#f08a7a;--serif:'Fraunces',Georgia,serif;--sans:'Manrope',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--cream);font-family:var(--sans);font-size:15px;line-height:1.55;min-height:100vh;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:760px;margin:0 auto;padding:32px 16px 80px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:22px}
+.brand img{width:36px;height:36px;border-radius:50%}
+.brand em{color:var(--rose)}
+.brand small{font-family:var(--sans);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-left:4px}
+.card{background:linear-gradient(160deg,rgba(40,20,18,.78),rgba(22,12,11,.78));border:1px solid var(--line);border-radius:22px;padding:24px;margin-bottom:18px}
+h2{font-family:var(--serif);font-weight:400;font-size:24px;letter-spacing:-.02em;margin-bottom:6px}
+.sub{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+label.f{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:14px 0 7px}
+input,textarea{width:100%;background:rgba(245,236,225,.04);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--cream);font:inherit;outline:none}
+input:focus,textarea:focus{border-color:var(--rose)}
+textarea{min-height:90px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px}
+.btn-primary{background:var(--rose);color:#1b0f0e}
+.btn-ghost{border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--rose)}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px;border:1px solid var(--line);border-radius:16px}
+.switch b{display:block;font-size:16px}
+.switch span{font-size:13px;color:var(--muted)}
+.tog{position:relative;width:54px;height:30px;flex:none}
+.tog input{position:absolute;opacity:0;inset:0;cursor:pointer;z-index:1}
+.tog i{position:absolute;inset:0;border-radius:999px;background:rgba(245,236,225,.14);transition:background .25s}
+.tog i::after{content:'';position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:var(--cream);transition:transform .25s}
+.tog input:checked + i{background:var(--bad)}
+.tog input:checked + i::after{transform:translateX(24px)}
+.tog.green input:checked + i{background:#5aa36a}
+.tog input:focus-visible + i{outline:2px solid var(--rose);outline-offset:2px}
+.state{display:inline-block;margin-top:12px;padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:600}
+.state.open{background:rgba(158,211,165,.14);color:var(--ok)}
+.state.paused{background:rgba(240,138,122,.16);color:var(--bad)}
+table{width:100%;border-collapse:collapse;margin-top:6px}
+th{text-align:left;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);font-weight:600;padding:8px 6px}
+td{padding:8px 6px;border-top:1px solid var(--line);vertical-align:middle}
+td input{padding:9px 11px}
+td.pct{width:110px}
+td.act{width:70px;text-align:center}
+td.del{width:44px;text-align:right}
+.x{width:34px;height:34px;border-radius:50%;color:var(--faint);font-size:18px}
+.x:hover{background:rgba(240,138,122,.14);color:var(--bad)}
+.empty{color:var(--faint);font-style:italic;padding:12px 6px}
+.bar{position:sticky;bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 12px 12px 20px;border-radius:999px;background:rgba(28,15,14,.92);border:1px solid rgba(232,168,146,.3);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.msg{font-size:13.5px;min-height:1.2em}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.login{max-width:400px;margin:12vh auto 0}
+.hide{display:none!important}
+a{color:var(--rose)}
+.btn{white-space:nowrap;text-decoration:none}
+a.btn{color:var(--cream)}
+.hdr-act{display:flex;gap:8px}
+@media (max-width:560px){
+  header{flex-wrap:wrap}
+  header .btn{padding:9px 14px;font-size:13px}
+  .brand{font-size:19px}
+  .row{grid-template-columns:1fr}
+  .card{padding:18px;border-radius:18px}
+  table,thead,tbody,tr,td{display:block}
+  thead{display:none}
+  tr{display:grid;grid-template-columns:1fr 96px 44px;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+  td{border:0;padding:0;width:auto!important}
+  td.act{grid-column:1/3;text-align:left;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+  td.act::after{content:'Active'}
+  td.del{grid-row:1;grid-column:3}
+  .bar{border-radius:20px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img src="img/logo.jpg" alt="">Velvet <em>Crumbs</em><small>Owner</small></div>
+    <div class="hdr-act"><a href="./" class="btn btn-ghost" target="_blank" rel="noopener">View site</a> <button class="btn btn-ghost hide" id="out">Sign out</button></div>
+  </header>
+
+  <form class="card login" id="login">
+    <h2>Owner sign-in</h2>
+    <p class="sub">Manage order pausing, delivery and coupons.</p>
+    <label class="f" for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <div style="margin-top:18px;display:flex;align-items:center;gap:14px"><button class="btn btn-primary" type="submit">Sign in</button><span class="msg bad" id="lmsg"></span></div>
+  </form>
+
+  <div id="panel" class="hide">
+    <section class="card">
+      <h2>Orders</h2>
+      <p class="sub">Pause new orders when you're fully booked or away. Customers see your message as a banner, and the send buttons are switched off.</p>
+      <div class="switch"><div><b>Pause orders</b><span>Turn on to stop new pre-orders</span></div><label class="tog"><input type="checkbox" id="paused" aria-label="Pause orders"><i></i></label></div>
+      <span class="state open" id="state">Taking orders</span>
+      <label class="f" for="message">Banner message</label>
+      <textarea id="message" maxlength="400"></textarea>
+    </section>
+
+    <section class="card">
+      <h2>Delivery</h2>
+      <p class="sub">Delivery is free when the box total (after any coupon) reaches the threshold. Below it, the delivery fee is added. Pick-up is always free.</p>
+      <div class="row">
+        <div><label class="f" for="freeFrom">Free delivery from (€)</label><input id="freeFrom" type="number" step="0.01" min="0" inputmode="decimal"></div>
+        <div><label class="f" for="deliveryFee">Delivery fee below that (€)</label><input id="deliveryFee" type="number" step="0.01" min="0" inputmode="decimal"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Coupons</h2>
+      <p class="sub">Customers type the code in their box. The percentage comes off the total price. Codes are not case-sensitive.</p>
+      <table><thead><tr><th>Code</th><th>Discount %</th><th>Active</th><th></th></tr></thead><tbody id="coupons"></tbody></table>
+      <button class="btn btn-ghost" id="addC" type="button" style="margin-top:12px">+ Add coupon</button>
+    </section>
+
+    <section class="card">
+      <h2>Password</h2>
+      <p class="sub">Change the owner password. You'll be signed out afterwards.</p>
+      <div class="row">
+        <div><label class="f" for="pwCur">Current password</label><input id="pwCur" type="password" autocomplete="current-password"></div>
+        <div><label class="f" for="pwNew">New password (8+ characters)</label><input id="pwNew" type="password" autocomplete="new-password"></div>
+      </div>
+      <div style="margin-top:14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap"><button class="btn btn-ghost" id="pwBtn" type="button">Change password</button><span class="msg" id="pwMsg"></span></div>
+    </section>
+
+    <div class="bar"><span class="msg" id="smsg">All changes saved</span><button class="btn btn-primary" id="save" type="button">Save changes</button></div>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+let token = null, dirty = false;
+try { token = sessionStorage.getItem('vcOwner'); } catch(e) {}
+function setTok(t){ token=t; try{ t?sessionStorage.setItem('vcOwner',t):sessionStorage.removeItem('vcOwner'); }catch(e){} }
+
+async function api(method, url, body){
+  const r = await fetch(url, {method, headers:{'Content-Type':'application/json', ...(token?{Authorization:'Bearer '+token}:{})}, body: body?JSON.stringify(body):undefined});
+  const j = await r.json().catch(()=>({}));
+  if (r.status===401 && url!=='/api/login'){ setTok(null); show(false); $('lmsg').textContent = j.error||'Please sign in again.'; throw new Error('auth'); }
+  if (!r.ok) throw new Error(j.error||'Something went wrong.');
+  return j;
+}
+function show(on){ $('login').classList.toggle('hide',on); $('panel').classList.toggle('hide',!on); $('out').classList.toggle('hide',!on); }
+
+function couponRow(c={code:'',percent:10,active:true}){
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td><input class="code" placeholder="e.g. SWEET10" maxlength="24" autocapitalize="characters" spellcheck="false" aria-label="Coupon code"></td>
+    <td class="pct"><input class="percent" type="number" min="1" max="90" step="1" inputmode="numeric" aria-label="Discount percent"></td>
+    <td class="act"><label class="tog green"><input type="checkbox" class="active" aria-label="Coupon active"><i></i></label></td>
+    <td class="del"><button class="x" type="button" aria-label="Delete coupon">×</button></td>`;
+  tr.querySelector('.code').value = c.code; tr.querySelector('.percent').value = c.percent; tr.querySelector('.active').checked = c.active;
+  return tr;
+}
+function renderCoupons(list){
+  const tb = $('coupons'); tb.innerHTML='';
+  list.forEach(c => tb.appendChild(couponRow(c)));
+  if (!list.length) tb.innerHTML = '<tr class="none"><td colspan="4" class="empty">No coupons yet.</td></tr>';
+}
+function fill(s){
+  $('paused').checked = s.paused; $('message').value = s.message;
+  $('freeFrom').value = s.freeFrom.toFixed(2); $('deliveryFee').value = s.deliveryFee.toFixed(2);
+  renderCoupons(s.coupons); stateLbl(); mark(false);
+}
+function stateLbl(){ const p=$('paused').checked; $('state').className='state '+(p?'paused':'open'); $('state').textContent = p?'Orders paused · banner showing':'Taking orders'; }
+function mark(d, txt, cls=''){ dirty=d; $('smsg').className='msg '+cls; $('smsg').textContent = txt || (d?'Unsaved changes':'All changes saved'); }
+
+async function load(){ try { fill(await api('GET','/api/admin/settings')); show(true); } catch(e){ if (e.message!=='auth') $('lmsg').textContent=e.message; } }
+
+$('login').addEventListener('submit', async e => {
+  e.preventDefault(); $('lmsg').className='msg bad'; $('lmsg').textContent='';
+  try { const j = await api('POST','/api/login',{password:$('pw').value}); setTok(j.token); $('pw').value=''; load(); }
+  catch(err){ $('lmsg').textContent = err.message; }
+});
+$('out').addEventListener('click', async () => { try{ await api('POST','/api/logout'); }catch(e){} setTok(null); show(false); });
+$('panel').addEventListener('input', e => { if (e.target.closest('#pwCur,#pwNew')) return; if (e.target.id==='paused') stateLbl(); mark(true); });
+$('addC').addEventListener('click', () => { $('coupons').querySelector('.none')?.remove(); const tr=couponRow(); $('coupons').appendChild(tr); tr.querySelector('.code').focus(); mark(true); });
+$('coupons').addEventListener('click', e => { if (e.target.closest('.x')){ e.target.closest('tr').remove(); if(!$('coupons').children.length) renderCoupons([]); mark(true); } });
+
+$('save').addEventListener('click', async () => {
+  const coupons = [...$('coupons').querySelectorAll('tr:not(.none)')].map(tr => ({
+    code: tr.querySelector('.code').value.trim().toUpperCase(), percent: +tr.querySelector('.percent').value, active: tr.querySelector('.active').checked }));
+  $('save').disabled = true;
+  try {
+    fill(await api('PUT','/api/admin/settings',{ paused:$('paused').checked, message:$('message').value, freeFrom:+$('freeFrom').value, deliveryFee:+$('deliveryFee').value, coupons }));
+    mark(false,'Saved ✓ The website updates right away.','ok');
+    try { localStorage.setItem('vcSettingsSaved', Date.now()); } catch(_) {}
+    try { const bc = new BroadcastChannel('vc-settings'); bc.postMessage('saved'); bc.close(); } catch(_) {}
+  } catch(e){ if (e.message!=='auth') mark(true, e.message, 'bad'); }
+  $('save').disabled = false;
+});
+$('pwBtn').addEventListener('click', async () => {
+  const m = $('pwMsg'); m.className='msg';
+  try { await api('POST','/api/admin/password',{current:$('pwCur').value,new:$('pwNew').value});
+    setTok(null); show(false); $('pwCur').value=$('pwNew').value=''; $('lmsg').className='msg ok'; $('lmsg').textContent='Password changed. Sign in with the new one.'; }
+  catch(e){ if (e.message!=='auth'){ m.className='msg bad'; m.textContent=e.message; } }
+});
+addEventListener('beforeunload', e => { if (dirty){ e.preventDefault(); e.returnValue=''; } });
+fetch('/api/status').then(r => { if (!r.ok) throw 0; if (token) load(); }).catch(() => {
+  $('login').innerHTML = '<h2>Owner panel offline</h2><p class="sub" style="margin:0">The owner panel needs the Velvet Crumbs server (server.py). This copy of the site is hosted without it, so pausing orders and coupons are managed where the server runs.</p>';
+});
+</script>
+</body>
+</html>
