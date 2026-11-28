@@ -63,6 +63,13 @@ header.nav.scrolled{top:0;background:rgba(18,10,10,.72);backdrop-filter:blur(14p
 .nav ul a:hover{color:var(--cream)}
 .nav ul a::after{content:'';position:absolute;left:0;bottom:-4px;height:1px;width:100%;background:var(--rose);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
 .nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav-r{display:flex;align-items:center;gap:10px}
+.lang{display:flex;padding:3px;border:1px solid rgba(245,236,225,.2);border-radius:999px;background:rgba(18,10,10,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.lang button{min-width:34px;height:30px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.08em;color:rgba(245,236,225,.65);transition:background .3s,color .3s}
+.lang button:hover{color:var(--cream)}
+.lang button[aria-pressed="true"]{background:var(--cream);color:#1d0d0c}
+.lang button:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+
 .cart-btn{display:flex;align-items:center;gap:10px;padding:10px 18px;border:1px solid rgba(245,236,225,.2);border-radius:999px;font-size:14px;background:rgba(18,10,10,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:border-color .3s}
 .cart-btn:hover{border-color:var(--rose)}
 .cart-btn b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:999px;background:var(--rose);color:var(--bg);font-size:12px;padding:0 6px}
@@ -346,6 +353,16 @@ footer a:hover{color:var(--cream)}
   .float-cart.show{transform:none}
 }
 @media (max-width: 420px){ .grid{grid-template-columns:1fr} .card p{display:-webkit-box} }
+.cart-btn .bag{display:none}
+@media (max-width:600px){
+  header.nav{padding-left:16px;padding-right:16px}
+  .cart-btn{padding:8px 11px;gap:7px}
+  .cart-btn .lbl{display:none}
+  .cart-btn .bag{display:block}
+  .lang button{min-width:30px;height:28px;padding:0 6px;font-size:11px}
+  .nav-r{gap:8px}
+}
+@media (max-width:380px){ .brand{font-size:19px;gap:9px} .brand img{width:30px;height:30px} }
 @media (prefers-reduced-motion: reduce){ *{animation:none!important;transition-duration:.01s!important} }
 </style>
 </head>
@@ -356,36 +373,36 @@ footer a:hover{color:var(--cream)}
     <img src="img/logo.jpg" alt="">
     <div class="word">Velvet <em>Crumbs</em></div>
     <div class="bar"><i id="loadbar"></i></div>
-    <div class="pct" id="loadpct">PREHEATING · 0%</div>
+    <div class="pct" id="loadpct">&nbsp;</div>
   </div>
 </div>
 <div class="grain"></div>
 <div class="cursor" id="cursor"></div>
 <div class="toast" id="toast" role="status"></div>
 
-<div class="pause" id="pauseBar" role="status" hidden><b>Orders paused</b><span id="pauseMsg"></span></div>
-<div class="strip" role="note" aria-label="Allergen notice">
+<div class="pause" id="pauseBar" role="status" hidden><b data-i18n="pause.label">Orders paused</b><span id="pauseMsg"></span></div>
+<div class="strip" role="note" aria-label="Allergen notice" data-i18n-aria-label="aria.allergen">
   <div class="track">
-    <span>Allergen notice — most cookies contain wheat, eggs, nuts and dairy</span>
-    <span>Lactose-free options gladly made to order — tell us in special requests</span>
-    <span>Free delivery from <span data-free>24,99 €</span> in Turku, Raisio &amp; Kaarina</span>
-    <span>A free surprise cookie with every batch of 8</span>
-    <span>Allergen notice — most cookies contain wheat, eggs, nuts and dairy</span>
-    <span>Lactose-free options gladly made to order — tell us in special requests</span>
-    <span>Free delivery from <span data-free>24,99 €</span> in Turku, Raisio &amp; Kaarina</span>
-    <span>A free surprise cookie with every batch of 8</span>
+    <span data-i18n="strip.allergen">Allergen notice — most cookies contain wheat, eggs, nuts and dairy</span>
+    <span data-i18n="strip.lactose">Lactose-free options gladly made to order — tell us in special requests</span>
+    <span data-i18n="strip.free">Free delivery from <span data-free>24,99 €</span> in Turku, Raisio &amp; Kaarina</span>
+    <span data-i18n="strip.bonus">A free surprise cookie with every batch of 8</span>
+    <span data-i18n="strip.allergen">Allergen notice — most cookies contain wheat, eggs, nuts and dairy</span>
+    <span data-i18n="strip.lactose">Lactose-free options gladly made to order — tell us in special requests</span>
+    <span data-i18n="strip.free">Free delivery from <span data-free>24,99 €</span> in Turku, Raisio &amp; Kaarina</span>
+    <span data-i18n="strip.bonus">A free surprise cookie with every batch of 8</span>
   </div>
 </div>
 
 <header class="nav" id="nav">
-  <a href="#top" class="brand" aria-label="Velvet Crumbs home"><img src="img/logo.jpg" alt="">Velvet <em>Crumbs</em></a>
+  <a href="#top" class="brand" aria-label="Velvet Crumbs home" data-i18n-aria-label="aria.home"><img src="img/logo.jpg" alt="">Velvet <em>Crumbs</em></a>
   <ul>
-    <li><a href="#story">Our Story</a></li>
-    <li><a href="#cookies">Cookies</a></li>
-    <li><a href="#menu">Menu</a></li>
-    <li><a href="#order">Pre-order</a></li>
+    <li><a href="#story" data-i18n="nav.story">Our Story</a></li>
+    <li><a href="#cookies" data-i18n="nav.cookies">Cookies</a></li>
+    <li><a href="#menu" data-i18n="nav.menu">Menu</a></li>
+    <li><a href="#order" data-i18n="nav.order">Pre-order</a></li>
   </ul>
-  <a href="#order" class="cart-btn">Box <b id="navCount">0</b></a>
+  <div class="nav-r"><div class="lang" role="group" aria-label="Language" data-i18n-aria-label="aria.lang"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="fi" lang="fi">FI</button><button type="button" data-lang="sv" lang="sv">SV</button></div><a href="#order" class="cart-btn" data-i18n-aria-label="nav.box" aria-label="Box"><svg class="bag" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="lbl" data-i18n="nav.box">Box</span> <b id="navCount">0</b></a></div>
 </header>
 
 <main id="top">
@@ -395,25 +412,25 @@ footer a:hover{color:var(--cream)}
     <canvas id="heroGL" aria-hidden="true"></canvas>
     <div class="shade"></div>
     <div class="content">
-      <span class="eyebrow">Kotoisia pehmeitä herkkuja · Turku</span>
-      <h1><span class="line"><span>Hand-made</span></span><span class="line"><span>with <em>love.</em></span></span></h1>
-      <p class="lede rv">The delightful science of flavour meets dedicated home baking. Crisp edges, cloud-soft centres and a molten surprise inside — baked fresh to order.</p>
+      <span class="eyebrow" data-i18n="hero.eyebrow">Kotoisia pehmeitä herkkuja · Turku</span>
+      <h1><span class="line"><span data-i18n="hero.l1">Hand-made</span></span><span class="line"><span data-i18n="hero.l2">with <em>love.</em></span></span></h1>
+      <p class="lede rv" data-i18n="hero.lede">The delightful science of flavour meets dedicated home baking. Crisp edges, cloud-soft centres and a molten surprise inside — baked fresh to order.</p>
       <div class="ctas rv d1">
-        <a href="#order" class="btn btn-primary">Order your box <span class="arr">→</span></a>
-        <a href="#cookies" class="btn btn-ghost">Explore flavours</a>
+        <a href="#order" class="btn btn-primary" data-i18n="hero.cta1">Order your box <span class="arr">→</span></a>
+        <a href="#cookies" class="btn btn-ghost" data-i18n="hero.cta2">Explore flavours</a>
       </div>
     </div>
     <div class="facts rv d2">
-      <div class="fact"><small>Free delivery</small><span>On orders from <b data-free>24,99 €</b></span></div>
-      <div class="fact"><small>Surprise bonus</small><span>A <b>free cookie</b> with every 8</span></div>
-      <div class="fact"><small>Pre-order only</small><span><b>100%</b> home baked</span></div>
+      <div class="fact"><small data-i18n="fact.free.t">Free delivery</small><span data-i18n="fact.free.d">On orders from <b data-free>24,99 €</b></span></div>
+      <div class="fact"><small data-i18n="fact.bonus.t">Surprise bonus</small><span data-i18n="fact.bonus.d">A <b>free cookie</b> with every 8</span></div>
+      <div class="fact"><small data-i18n="fact.pre.t">Pre-order only</small><span data-i18n="fact.pre.d"><b>100%</b> home baked</span></div>
     </div>
   </section>
 
   <div class="big-marquee" aria-hidden="true">
     <div class="track">
-      <span>Crunchy <em>edge</em></span><span class="dot">✦</span><span>Cloud-soft <em>centre</em></span><span class="dot">✦</span><span>A luscious <em>surprise</em> inside</span><span class="dot">✦</span>
-      <span>Crunchy <em>edge</em></span><span class="dot">✦</span><span>Cloud-soft <em>centre</em></span><span class="dot">✦</span><span>A luscious <em>surprise</em> inside</span><span class="dot">✦</span>
+      <span data-i18n="mq.1">Crunchy <em>edge</em></span><span class="dot">✦</span><span data-i18n="mq.2">Cloud-soft <em>centre</em></span><span class="dot">✦</span><span data-i18n="mq.3">A luscious <em>surprise</em> inside</span><span class="dot">✦</span>
+      <span data-i18n="mq.1">Crunchy <em>edge</em></span><span class="dot">✦</span><span data-i18n="mq.2">Cloud-soft <em>centre</em></span><span class="dot">✦</span><span data-i18n="mq.3">A luscious <em>surprise</em> inside</span><span class="dot">✦</span>
     </div>
   </div>
 
@@ -421,32 +438,32 @@ footer a:hover{color:var(--cream)}
   <section class="story" id="story">
     <div class="wrap story-grid">
       <div class="stack" id="stack">
-        <div class="ph a" data-depth="-0.08"><img src="img/ruby_velvet_bliss.jpg" alt="Ruby Velvet Bliss cookies broken open to show the cream-cheese centre" loading="lazy"></div>
-        <div class="ph b" data-depth="0.12"><img src="img/lotus_gold.jpg" alt="Caramel Gold cookies with Biscoff spread" loading="lazy"></div>
-        <div class="tag" data-depth="0.2"><b>140 g</b>of hand-rolled dough, every time</div>
+        <div class="ph a" data-depth="-0.08"><img src="img/ruby_velvet_bliss.jpg" alt="Ruby Velvet Bliss cookies broken open to show the cream-cheese centre" loading="lazy" data-i18n-alt="alt.ruby"></div>
+        <div class="ph b" data-depth="0.12"><img src="img/lotus_gold.jpg" alt="Caramel Gold cookies with Biscoff spread" loading="lazy" data-i18n-alt="alt.caramel"></div>
+        <div class="tag" data-depth="0.2" data-i18n="story.tag"><b>140 g</b>of hand-rolled dough, every time</div>
       </div>
       <div>
-        <span class="eyebrow rv">Sara's vision</span>
-        <h2 class="title rv d1" style="margin-top:22px">The chemistry<br>of <em>cozy</em> sweets.</h2>
-        <blockquote class="rv d2">“Precise baking science, premium ingredients — caramelised cookie butter, classic red velvet, sweet swirls of artisan jam — crafted into cozy treats that bring absolute joy to your table.”</blockquote>
-        <div class="sig rv d2"><b>Sara</b> Food scientist &amp; founder</div>
+        <span class="eyebrow rv" data-i18n="story.eyebrow">Sara's vision</span>
+        <h2 class="title rv d1" style="margin-top:22px" data-i18n="story.title">The chemistry<br>of <em>cozy</em> sweets.</h2>
+        <blockquote class="rv d2" data-i18n="story.quote">“Precise baking science, premium ingredients — caramelised cookie butter, classic red velvet, sweet swirls of artisan jam — crafted into cozy treats that bring absolute joy to your table.”</blockquote>
+        <div class="sig rv d2" data-i18n="story.sig"><b>Sara</b> Food scientist &amp; founder</div>
         <div class="pillars rv d3">
-          <div class="pillar"><span class="n">01</span><h4>The edge</h4><p>Caramelised and crisp, with a proper snap.</p></div>
-          <div class="pillar"><span class="n">02</span><h4>The crumb</h4><p>Cloud-soft throughout, never dry.</p></div>
-          <div class="pillar"><span class="n">03</span><h4>The core</h4><p>A molten, luscious surprise in every one.</p></div>
+          <div class="pillar"><span class="n">01</span><h4 data-i18n="p1.h">The edge</h4><p data-i18n="p1.p">Caramelised and crisp, with a proper snap.</p></div>
+          <div class="pillar"><span class="n">02</span><h4 data-i18n="p2.h">The crumb</h4><p data-i18n="p2.p">Cloud-soft throughout, never dry.</p></div>
+          <div class="pillar"><span class="n">03</span><h4 data-i18n="p3.h">The core</h4><p data-i18n="p3.p">A molten, luscious surprise in every one.</p></div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- RING -->
-  <section class="ring" id="cookies" aria-label="Stuffed cookie flavours">
+  <section class="ring" id="cookies" aria-label="Stuffed cookie flavours" data-i18n-aria-label="aria.ring">
     <div class="stage">
       <canvas id="ringGL" aria-hidden="true"></canvas>
       <div class="floor"></div>
       <div class="hud">
         <div class="top">
-          <span class="eyebrow">The stuffed cookies</span>
+          <span class="eyebrow" data-i18n="ring.eyebrow">The stuffed cookies</span>
           <div class="count"><b id="rIdx">01</b> / 08</div>
         </div>
         <div class="bottom">
@@ -462,19 +479,19 @@ footer a:hover{color:var(--cream)}
   </section>
 
   <!-- INSIDE: scroll-played sequence -->
-  <section class="inside" id="inside" aria-label="Inside a Velvet Crumbs cookie">
+  <section class="inside" id="inside" aria-label="Inside a Velvet Crumbs cookie" data-i18n-aria-label="aria.inside">
     <div class="stage">
       <div class="copy">
-        <span class="eyebrow">Inside every cookie</span>
+        <span class="eyebrow" data-i18n="inside.eyebrow">Inside every cookie</span>
         <div class="chap" id="chap">
-          <article class="on"><span class="num">01</span><h3>Rolled by <em>hand.</em></h3><p>140 g of dough, shaped one at a time and baked the day you asked for it.</p></article>
-          <article><span class="num">02</span><h3>Broken <em>open.</em></h3><p>A crisp, caramelised edge, a soft crumb, and a centre that still pulls when it's warm.</p></article>
-          <article><span class="num">03</span><h3>A different <em>heart.</em></h3><p>Hazelnut, caramel, cream cheese or jam: every flavour hides a filling of its own.</p></article>
-          <article><span class="num">04</span><h3>Boxed <em>for you.</em></h3><p>Packed fresh and delivered around Turku, Raisio &amp; Kaarina, or ready to pick up.</p><a href="#menu" class="btn btn-primary cta">Build your box <span class="arr">→</span></a></article>
+          <article class="on"><span class="num">01</span><h3 data-i18n="in1.h">Rolled by <em>hand.</em></h3><p data-i18n="in1.p">140 g of dough, shaped one at a time and baked the day you asked for it.</p></article>
+          <article><span class="num">02</span><h3 data-i18n="in2.h">Broken <em>open.</em></h3><p data-i18n="in2.p">A crisp, caramelised edge, a soft crumb, and a centre that still pulls when it's warm.</p></article>
+          <article><span class="num">03</span><h3 data-i18n="in3.h">A different <em>heart.</em></h3><p data-i18n="in3.p">Hazelnut, caramel, cream cheese or jam: every flavour hides a filling of its own.</p></article>
+          <article><span class="num">04</span><h3 data-i18n="in4.h">Boxed <em>for you.</em></h3><p data-i18n="in4.p">Packed fresh and delivered around Turku, Raisio &amp; Kaarina, or ready to pick up.</p><a href="#menu" class="btn btn-primary cta" data-i18n="in4.cta">Build your box <span class="arr">→</span></a></article>
         </div>
         <div class="bar" id="chapBar" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
       </div>
-      <div class="frame"><canvas id="seqGL" aria-hidden="true"></canvas><span class="loading">BAKING…</span></div>
+      <div class="frame"><canvas id="seqGL" aria-hidden="true"></canvas><span class="loading" data-i18n="inside.loading">BAKING…</span></div>
     </div>
   </section>
 
@@ -482,17 +499,17 @@ footer a:hover{color:var(--cream)}
   <section class="menu" id="menu">
     <div class="wrap">
       <div class="sec-head">
-        <h2 class="title rv">The bakery<br><em>menu.</em></h2>
-        <p class="rv d1">Stuffed cookies around 140 g, mostly-vegan brownies, and boxes made for sharing. Everything baked to order.</p>
+        <h2 class="title rv" data-i18n="menu.title">The bakery<br><em>menu.</em></h2>
+        <p class="rv d1" data-i18n="menu.lede">Stuffed cookies around 140 g, mostly-vegan brownies, and boxes made for sharing. Everything baked to order.</p>
       </div>
       <div class="tabs" role="tablist" id="tabs">
-        <button role="tab" aria-selected="true" data-cat="cookie">Stuffed cookies</button>
-        <button role="tab" aria-selected="false" data-cat="brownie">Brownies</button>
-        <button role="tab" aria-selected="false" data-cat="box">Assorted boxes</button>
+        <button role="tab" aria-selected="true" data-cat="cookie" data-i18n="tab.cookie">Stuffed cookies</button>
+        <button role="tab" aria-selected="false" data-cat="brownie" data-i18n="tab.brownie">Brownies</button>
+        <button role="tab" aria-selected="false" data-cat="box" data-i18n="tab.box">Assorted boxes</button>
       </div>
-      <div class="sizes" id="sizes" hidden><span>Brownie sizes:</span><span><b>Size L</b> single-piece brownies</span><span><b>Size M</b> Ultimate Brownie Box</span><span><b>Size S</b> Party Mini Brownie Box</span></div>
+      <div class="sizes" id="sizes" hidden data-i18n="sizes"><span>Brownie sizes:</span><span><b>Size L</b> single-piece brownies</span><span><b>Size M</b> Ultimate Brownie Box</span><span><b>Size S</b> Party Mini Brownie Box</span></div>
       <div class="grid" id="grid"></div>
-      <p class="note">Need it lactose-free or want to swap flavours in a box? Tell us in special requests.</p>
+      <p class="note" data-i18n="menu.note">Need it lactose-free or want to swap flavours in a box? Tell us in special requests.</p>
     </div>
   </section>
 
@@ -500,52 +517,52 @@ footer a:hover{color:var(--cream)}
   <section class="order" id="order">
     <div class="wrap">
       <div class="sec-head">
-        <h2 class="title rv">Request a<br><em>fresh bake.</em></h2>
-        <p class="rv d1">We bake to pre-order only. Build your box, send the request, and Sara will confirm your bake date and delivery.</p>
+        <h2 class="title rv" data-i18n="order.title">Request a<br><em>fresh bake.</em></h2>
+        <p class="rv d1" data-i18n="order.lede">We bake to pre-order only. Build your box, send the request, and Sara will confirm your bake date and delivery.</p>
       </div>
       <div class="order-grid">
         <div class="panel rv">
-          <h3>Your box</h3>
+          <h3 data-i18n="box.h">Your box</h3>
           <ul class="lines" id="lines"></ul>
           <div class="meter" id="mBonus"><div class="lbl"><span id="mBonusTxt"></span><b id="mBonusN"></b></div><div class="track"><i></i></div></div>
           <div class="meter" id="mShip"><div class="lbl"><span id="mShipTxt"></span><b id="mShipN"></b></div><div class="track"><i></i></div></div>
-          <div class="method" role="radiogroup" aria-label="Delivery or pick-up">
-            <label><input type="radio" name="method" value="delivery" checked><b>Delivery</b><small id="delPrice"></small></label>
-            <label><input type="radio" name="method" value="pickup"><b>Pick-up</b><small class="free">Free · Turku HQ</small></label>
+          <div class="method" role="radiogroup" aria-label="Delivery or pick-up" data-i18n-aria-label="aria.method">
+            <label><input type="radio" name="method" value="delivery" checked><b data-i18n="m.delivery">Delivery</b><small id="delPrice"></small></label>
+            <label><input type="radio" name="method" value="pickup"><b data-i18n="m.pickup">Pick-up</b><small class="free" data-i18n="m.pickupNote">Free · Turku HQ</small></label>
           </div>
           <form class="coupon" id="couponForm" novalidate hidden>
-            <input id="couponIn" placeholder="Coupon code (optional)" autocomplete="off" spellcheck="false" maxlength="24" aria-label="Coupon code">
-            <button type="submit">Apply</button>
+            <input id="couponIn" placeholder="Coupon code (optional)" autocomplete="off" spellcheck="false" maxlength="24" aria-label="Coupon code" data-i18n-aria-label="aria.coupon" data-i18n-placeholder="coupon.ph">
+            <button type="submit" data-i18n="coupon.apply">Apply</button>
           </form>
           <div class="coupon-msg" id="couponMsg" role="status"></div>
           <div class="sumrows">
-            <div><span>Treats</span><span id="sSub">0,00 €</span></div>
+            <div><span data-i18n="sum.treats">Treats</span><span id="sSub">0,00 €</span></div>
             <div class="disc" id="sDiscRow" hidden><span id="sDiscLbl">Coupon</span><span id="sDisc"></span></div>
             <div><span id="sDelLbl">Delivery</span><span id="sDel"></span></div>
           </div>
-          <div class="total"><span>Total</span><b id="total">0,00 €</b></div>
+          <div class="total"><span data-i18n="sum.total">Total</span><b id="total">0,00 €</b></div>
           <div class="ship" id="shipNote"></div>
         </div>
         <form class="panel rv d1" id="orderForm" novalidate>
-          <h3>Your details</h3>
+          <h3 data-i18n="details.h">Your details</h3>
           <div class="paused-note" id="pausedNote"></div>
           <div class="row">
-            <div class="field"><label for="fName">Name</label><input id="fName" required autocomplete="name"></div>
-            <div class="field"><label for="fPhone">Phone / WhatsApp</label><input id="fPhone" type="tel" required autocomplete="tel"></div>
+            <div class="field"><label for="fName" data-i18n="f.name">Name</label><input id="fName" required autocomplete="name"></div>
+            <div class="field"><label for="fPhone" data-i18n="f.phone">Phone / WhatsApp</label><input id="fPhone" type="tel" required autocomplete="tel"></div>
           </div>
           <div class="row">
-            <div class="field" id="areaField"><label for="fArea">Delivery area</label>
+            <div class="field" id="areaField"><label for="fArea" data-i18n="f.area">Delivery area</label>
               <select id="fArea"><option>Turku</option><option>Raisio</option><option>Kaarina</option></select></div>
-            <div class="field"><label for="fDate">Preferred date</label><input id="fDate" type="date"></div>
+            <div class="field"><label for="fDate" data-i18n="f.date">Preferred date</label><input id="fDate" type="date"></div>
           </div>
-          <div class="field" id="addrField"><label for="fAddr">Address</label><input id="fAddr" autocomplete="street-address"></div>
-          <div class="field"><label for="fNote">Special requests</label><textarea id="fNote" placeholder="Allergies, lactose-free, box flavour swaps, gift note…"></textarea></div>
+          <div class="field" id="addrField"><label for="fAddr" data-i18n="f.addr">Address</label><input id="fAddr" autocomplete="street-address"></div>
+          <div class="field"><label for="fNote" data-i18n="f.note">Special requests</label><textarea id="fNote" placeholder="Allergies, lactose-free, box flavour swaps, gift note…" data-i18n-placeholder="f.noteph"></textarea></div>
           <div class="send">
-            <button type="submit" class="btn btn-primary" data-via="wa">Send via WhatsApp <span class="arr">→</span></button>
-            <button type="submit" class="btn btn-ghost" data-via="mail">Send by email</button>
+            <button type="submit" class="btn btn-primary" data-via="wa" data-i18n="send.wa">Send via WhatsApp <span class="arr">→</span></button>
+            <button type="submit" class="btn btn-ghost" data-via="mail" data-i18n="send.mail">Send by email</button>
           </div>
           <div class="form-msg" id="formMsg" role="status"></div>
-          <p class="fineprint">Nothing is charged here. Your request opens a prefilled message; Sara confirms availability, delivery and payment personally.</p>
+          <p class="fineprint" data-i18n="fineprint">Nothing is charged here. Your request opens a prefilled message; Sara confirms availability, delivery and payment personally.</p>
         </form>
       </div>
     </div>
@@ -554,15 +571,15 @@ footer a:hover{color:var(--cream)}
 
 <footer id="contact">
   <div class="foot-grid">
-    <div><h5>Contact &amp; baking HQ</h5><p>Kunnallissairaalantie 52A<br>20810 Turku, Finland</p></div>
-    <div><h5>Talk to Sara</h5><p><a href="https://wa.me/358413170359">+358 41 317 0359</a><br><a href="mailto:velvetcrumbs.fi@gmail.com">velvetcrumbs.fi@gmail.com</a></p></div>
-    <div><h5>Delivering to</h5><p>Turku · Raisio · Kaarina<br>Free from <span data-free>24,99 €</span></p></div>
+    <div><h5 data-i18n="foot.hq">Contact &amp; baking HQ</h5><p data-i18n="foot.addr">Kunnallissairaalantie 52A<br>20810 Turku, Finland</p></div>
+    <div><h5 data-i18n="foot.talk">Talk to Sara</h5><p><a href="https://wa.me/358413170359">+358 41 317 0359</a><br><a href="mailto:velvetcrumbs.fi@gmail.com">velvetcrumbs.fi@gmail.com</a></p></div>
+    <div><h5 data-i18n="foot.to">Delivering to</h5><p data-i18n="foot.area">Turku · Raisio · Kaarina<br>Free from <span data-free>24,99 €</span></p></div>
   </div>
   <div class="giant">Velvet <em>Crumbs</em></div>
-  <div class="legal"><span>© 2026 Velvet Crumbs. Handmade with love.</span><span>Most cookies contain wheat, eggs, nuts &amp; dairy.</span></div>
+  <div class="legal"><span data-i18n="legal.1">© 2026 Velvet Crumbs. Handmade with love.</span><span data-i18n="legal.2">Most cookies contain wheat, eggs, nuts &amp; dairy.</span></div>
 </footer>
 
-<div class="float-cart" id="floatCart"><span id="floatTxt">0 items</span><a href="#order" class="btn btn-primary">Review box <span class="arr">→</span></a></div>
+<div class="float-cart" id="floatCart"><span id="floatTxt">0 items</span><a href="#order" class="btn btn-primary" data-i18n="float.review">Review box <span class="arr">→</span></a></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -596,6 +613,52 @@ const ITEMS = [
   X('x-mini16','Mini Cookie Box','mini_cookie_box','16 soft mini cookies (45 g): four each of Chocolate Indulgence, Hazelnut Chip, Caramel Gold and Ruby Velvet.',19.99,24.00,'16 pcs'),
   X('x-duo','Mix & Match Duo Box','mix_and_match_duo','Two large 140 g cookies and two medium brownies in the flavours of your choice.',14.90,18.00,'2 cookies + 2 brownies'),
 ];
+/* =========================================================
+   LANGUAGES — English, Finnish, Swedish
+   ========================================================= */
+const I18N = {en:{"alt.caramel": "Caramel Gold cookies with Biscoff spread", "alt.ruby": "Ruby Velvet Bliss cookies broken open to show the cream-cheese centre", "aria.addone": "Add one {name}", "aria.lang": "Language", "aria.remove": "Remove one {name}", "badge.bonus": "BONUS", "badge.vegan": "VEGAN", "bonus.done": "Surprise cookie unlocked ✦", "bonus.more": "{n} more stuffed cookies for a free surprise", "bonus.more1": "1 more stuffed cookie for a free surprise", "box.h": "Your box", "coupon.apply": "Apply", "coupon.bad": "That code isn't valid or has expired.", "coupon.checking": "Checking…", "coupon.down": "Coupons can't be checked right now. Mention your code in special requests.", "coupon.ok": "✓ {code} applied: {pct}% off", "coupon.ph": "Coupon code (optional)", "coupon.remove": "Remove", "del.fee": "{fee} · free from {from}", "del.free": "Free ✦", "details.h": "Your details", "doc.desc": "Velvet Crumbs: handmade gourmet stuffed cookies and brownies, baked to pre-order and delivered in Turku, Raisio & Kaarina.", "doc.title": "Velvet Crumbs — Handmade Stuffed Cookies, Turku", "f.addr": "Address", "f.area": "Delivery area", "f.date": "Preferred date", "f.name": "Name", "f.note": "Special requests", "f.noteph": "Allergies, lactose-free, box flavour swaps, gift note…", "f.phone": "Phone / WhatsApp", "fact.bonus.d": "A <b>free cookie</b> with every 8", "fact.bonus.t": "Surprise bonus", "fact.free.d": "On orders from <b data-free>24,99 €</b>", "fact.free.t": "Free delivery", "fact.pre.d": "<b>100%</b> home baked", "fact.pre.t": "Pre-order only", "fineprint": "Nothing is charged here. Your request opens a prefilled message; Sara confirms availability, delivery and payment personally.", "float.review": "Review box <span class=\"arr\">→</span>", "foot.addr": "Kunnallissairaalantie 52A<br>20810 Turku, Finland", "foot.area": "Turku · Raisio · Kaarina<br>Free from <span data-free>24,99 €</span>", "foot.hq": "Contact &amp; baking HQ", "foot.talk": "Talk to Sara", "foot.to": "Delivering to", "form.empty": "Add at least one treat to your box first.", "form.need": "Please add your name and phone number.", "form.opening": "Opening your message — just press send.", "form.paused": "Orders are paused right now. ", "hero.cta1": "Order your box <span class=\"arr\">→</span>", "hero.cta2": "Explore flavours", "hero.eyebrow": "Kotoisia pehmeitä herkkuja · Turku", "hero.l1": "Hand-made", "hero.l2": "with <em>love.</em>", "hero.lede": "The delightful science of flavour meets dedicated home baking. Crisp edges, cloud-soft centres and a molten surprise inside — baked fresh to order.", "in1.h": "Rolled by <em>hand.</em>", "in1.p": "140 g of dough, shaped one at a time and baked the day you asked for it.", "in2.h": "Broken <em>open.</em>", "in2.p": "A crisp, caramelised edge, a soft crumb, and a centre that still pulls when it's warm.", "in3.h": "A different <em>heart.</em>", "in3.p": "Hazelnut, caramel, cream cheese or jam: every flavour hides a filling of its own.", "in4.cta": "Build your box <span class=\"arr\">→</span>", "in4.h": "Boxed <em>for you.</em>", "in4.p": "Packed fresh and delivered around Turku, Raisio &amp; Kaarina, or ready to pick up.", "inside.eyebrow": "Inside every cookie", "inside.loading": "BAKING…", "items": "{n} items", "items1": "1 item", "legal.1": "© 2026 Velvet Crumbs. Handmade with love.", "legal.2": "Most cookies contain wheat, eggs, nuts &amp; dairy.", "load.pre": "PREHEATING", "load.ready": "READY", "m.delivery": "Delivery", "m.pickup": "Pick-up", "m.pickupNote": "Free · Turku HQ", "menu.lede": "Stuffed cookies around 140 g, mostly-vegan brownies, and boxes made for sharing. Everything baked to order.", "menu.note": "Need it lactose-free or want to swap flavours in a box? Tell us in special requests.", "menu.title": "The bakery<br><em>menu.</em>", "mq.1": "Crunchy <em>edge</em>", "mq.2": "Cloud-soft <em>centre</em>", "mq.3": "A luscious <em>surprise</em> inside", "msg.area": "Area", "msg.bonus": "(bonus)", "msg.collect": "Collection: pick-up in Turku", "msg.coupon": "Coupon", "msg.date": "Preferred date", "msg.delivery": "Delivery", "msg.free": "free", "msg.hi": "Hi Sara! Pre-order request from {name}.", "msg.phone": "Phone", "msg.pickupFree": "Pick-up: free", "msg.req": "Requests", "msg.subject": "Pre-order request — {name}", "msg.total": "Total", "msg.treats": "Treats", "nav.box": "Box", "nav.cookies": "Cookies", "nav.menu": "Menu", "nav.order": "Pre-order", "nav.story": "Our Story", "note.free": "Free delivery in Turku, Raisio & Kaarina", "note.pickup": "Pick-up from Kunnallissairaalantie 52A, Turku", "note.spend": "Spend {amt} more for free delivery", "order.lede": "We bake to pre-order only. Build your box, send the request, and Sara will confirm your bake date and delivery.", "order.title": "Request a<br><em>fresh bake.</em>", "p1.h": "The edge", "p1.p": "Caramelised and crisp, with a proper snap.", "p2.h": "The crumb", "p2.p": "Cloud-soft throughout, never dry.", "p3.h": "The core", "p3.p": "A molten, luscious surprise in every one.", "pause.label": "Orders paused", "price.every8": "with every 8", "price.free": "Free", "ring.add": "Add to box +", "ring.eyebrow": "The stuffed cookies", "ring.free": "Free with every 8 ✦", "send.mail": "Send by email", "send.wa": "Send via WhatsApp <span class=\"arr\">→</span>", "ship.done": "Free delivery unlocked ✦", "ship.more": "{amt} more for free delivery", "size": "Size", "sizes": "<span>Brownie sizes:</span><span><b>Size L</b> single-piece brownies</span><span><b>Size M</b> Ultimate Brownie Box</span><span><b>Size S</b> Party Mini Brownie Box</span>", "story.eyebrow": "Sara's vision", "story.quote": "“Precise baking science, premium ingredients — caramelised cookie butter, classic red velvet, sweet swirls of artisan jam — crafted into cozy treats that bring absolute joy to your table.”", "story.sig": "<b>Sara</b> Food scientist &amp; founder", "story.tag": "<b>140 g</b>of hand-rolled dough, every time", "story.title": "The chemistry<br>of <em>cozy</em> sweets.", "strip.allergen": "Allergen notice — most cookies contain wheat, eggs, nuts and dairy", "strip.bonus": "A free surprise cookie with every batch of 8", "strip.free": "Free delivery from <span data-free>24,99 €</span> in Turku, Raisio &amp; Kaarina", "strip.lactose": "Lactose-free options gladly made to order — tell us in special requests", "sum.coupon": "Coupon {code} (−{pct}%)", "sum.free": "Free", "sum.total": "Total", "sum.treats": "Treats", "tab.box": "Assorted boxes", "tab.brownie": "Brownies", "tab.cookie": "Stuffed cookies", "toast.added": "Added {name}"}, fi:{"alt.caramel": "Caramel Gold -keksejä ja Biscoff-levitettä", "alt.ruby": "Ruby Velvet Bliss -keksit murrettuina, tuorejuustotäyte näkyvissä", "aria.addone": "Lisää yksi: {name}", "aria.lang": "Kieli", "aria.remove": "Poista yksi: {name}", "badge.bonus": "BONUS", "badge.vegan": "VEGAANINEN", "bonus.done": "Yllätyskeksi ansaittu ✦", "bonus.more": "Vielä {n} täytekeksiä, niin saat yllätyskeksin kaupan päälle", "bonus.more1": "Vielä 1 täytekeksi, niin saat yllätyskeksin kaupan päälle", "box.h": "Laatikkosi", "coupon.apply": "Käytä", "coupon.bad": "Koodi ei ole voimassa tai se on vanhentunut.", "coupon.checking": "Tarkistetaan…", "coupon.down": "Koodeja ei voi juuri nyt tarkistaa. Mainitse koodi erityistoiveissa.", "coupon.ok": "✓ {code} käytössä: −{pct} %", "coupon.ph": "Alennuskoodi (valinnainen)", "coupon.remove": "Poista", "del.fee": "{fee} · ilmainen {from} alkaen", "del.free": "Ilmainen ✦", "details.h": "Tietosi", "doc.desc": "Velvet Crumbs: käsintehdyt gourmet-täytekeksit ja browniet, leivotaan ennakkotilauksesta ja toimitetaan Turussa, Raisiossa ja Kaarinassa.", "doc.title": "Velvet Crumbs — Käsintehdyt täytekeksit, Turku", "f.addr": "Osoite", "f.area": "Toimitusalue", "f.date": "Toivottu päivä", "f.name": "Nimi", "f.note": "Erityistoiveet", "f.noteph": "Allergiat, laktoositon, makujen vaihdot, lahjaviesti…", "f.phone": "Puhelin / WhatsApp", "fact.bonus.d": "<b>Ilmainen keksi</b> jokaista 8 kohden", "fact.bonus.t": "Yllätysbonus", "fact.free.d": "Tilauksiin <b data-free>24,99 €</b> alkaen", "fact.free.t": "Ilmainen toimitus", "fact.pre.d": "<b>100 %</b> kotona leivottu", "fact.pre.t": "Vain ennakkotilauksesta", "fineprint": "Täällä ei veloiteta mitään. Pyyntösi avaa valmiiksi täytetyn viestin; Sara vahvistaa saatavuuden, toimituksen ja maksun henkilökohtaisesti.", "float.review": "Tarkista laatikko <span class=\"arr\">→</span>", "foot.addr": "Kunnallissairaalantie 52A<br>20810 Turku", "foot.area": "Turku · Raisio · Kaarina<br>Ilmainen <span data-free>24,99 €</span> alkaen", "foot.hq": "Yhteystiedot ja leipomo", "foot.talk": "Juttele Saran kanssa", "foot.to": "Toimitamme", "form.empty": "Lisää ensin vähintään yksi herkku laatikkoon.", "form.need": "Lisää nimesi ja puhelinnumerosi.", "form.opening": "Viestisi avautuu — paina vain lähetä.", "form.paused": "Tilaukset ovat juuri nyt tauolla. ", "hero.cta1": "Tilaa laatikkosi <span class=\"arr\">→</span>", "hero.cta2": "Tutustu makuihin", "hero.eyebrow": "Kotoisia pehmeitä herkkuja · Turku", "hero.l1": "Käsin tehty", "hero.l2": "<em>rakkaudella.</em>", "hero.lede": "Makujen tiede kohtaa omistautuneen kotileivonnan. Rapeat reunat, pilvenpehmeä sisus ja sulava yllätys sisällä — leivottu tuoreena tilauksesta.", "in1.h": "Käsin <em>pyöritetty.</em>", "in1.p": "140 g taikinaa, muotoiltu yksi kerrallaan ja leivottu sinä päivänä, jolle sen tilasit.", "in2.h": "Murrettu <em>auki.</em>", "in2.p": "Rapea, karamellisoitu reuna, pehmeä sisus ja keskusta, joka venyy vielä lämpimänä.", "in3.h": "Jokaisella oma <em>sydän.</em>", "in3.p": "Hasselpähkinä, kinuski, tuorejuusto tai hillo: jokainen maku kätkee oman täytteensä.", "in4.cta": "Kokoa laatikkosi <span class=\"arr\">→</span>", "in4.h": "Pakattu <em>sinulle.</em>", "in4.p": "Pakattu tuoreena ja toimitettu Turkuun, Raisioon ja Kaarinaan — tai valmiina noudettavaksi.", "inside.eyebrow": "Jokaisen keksin sisällä", "inside.loading": "LEIVOTAAN…", "items": "{n} tuotetta", "items1": "1 tuote", "legal.1": "© 2026 Velvet Crumbs. Käsin tehty rakkaudella.", "legal.2": "Useimmat keksit sisältävät vehnää, kananmunaa, pähkinöitä ja maitoa.", "load.pre": "ESILÄMMITYS", "load.ready": "VALMIS", "m.delivery": "Toimitus", "m.pickup": "Nouto", "m.pickupNote": "Ilmainen · Turku", "menu.lede": "Noin 140 g:n täytekeksit, enimmäkseen vegaaniset browniet ja jaettavaksi tehdyt laatikot. Kaikki leivotaan tilauksesta.", "menu.note": "Tarvitsetko laktoosittoman version tai haluatko vaihtaa makuja laatikossa? Kerro erityistoiveissa.", "menu.title": "Leipomon<br><em>valikoima.</em>", "mq.1": "Rapea <em>reuna</em>", "mq.2": "Pilvenpehmeä <em>sisus</em>", "mq.3": "Ihana <em>yllätys</em> sisällä", "msg.area": "Alue", "msg.bonus": "(bonus)", "msg.collect": "Nouto Turusta", "msg.coupon": "Koodi", "msg.date": "Toivottu päivä", "msg.delivery": "Toimitus", "msg.free": "ilmainen", "msg.hi": "Hei Sara! Ennakkotilauspyyntö: {name}.", "msg.phone": "Puhelin", "msg.pickupFree": "Nouto: ilmainen", "msg.req": "Toiveet", "msg.subject": "Ennakkotilauspyyntö — {name}", "msg.total": "Yhteensä", "msg.treats": "Herkut", "nav.box": "Laatikko", "nav.cookies": "Keksit", "nav.menu": "Valikoima", "nav.order": "Ennakkotilaus", "nav.story": "Tarinamme", "note.free": "Ilmainen toimitus Turussa, Raisiossa ja Kaarinassa", "note.pickup": "Nouto: Kunnallissairaalantie 52A, Turku", "note.spend": "Tilaa vielä {amt} edestä, niin toimitus on ilmainen", "order.lede": "Leivomme vain ennakkotilauksesta. Kokoa laatikkosi ja lähetä pyyntö, niin Sara vahvistaa leivontapäivän ja toimituksen.", "order.title": "Pyydä<br><em>tuore leivonta.</em>", "p1.h": "Reuna", "p1.p": "Karamellisoitu ja rapea, kunnolla napsahtava.", "p2.h": "Sisus", "p2.p": "Pilvenpehmeä läpikotaisin, ei koskaan kuiva.", "p3.h": "Ydin", "p3.p": "Sulava, ihana yllätys jokaisessa.", "pause.label": "Tilaukset tauolla", "price.every8": "joka 8 keksiä kohden", "price.free": "Ilmainen", "ring.add": "Lisää laatikkoon +", "ring.eyebrow": "Täytekeksit", "ring.free": "Kaupan päälle joka 8:lle ✦", "send.mail": "Lähetä sähköpostilla", "send.wa": "Lähetä WhatsAppilla <span class=\"arr\">→</span>", "ship.done": "Ilmainen toimitus ansaittu ✦", "ship.more": "Vielä {amt} ilmaiseen toimitukseen", "size": "Koko", "sizes": "<span>Brownie-koot:</span><span><b>Koko L</b> yksittäiset browniet</span><span><b>Koko M</b> Ultimate Brownie Box</span><span><b>Koko S</b> Party Mini Brownie Box</span>", "story.eyebrow": "Saran visio", "story.quote": "”Tarkkaa leivontatiedettä ja laadukkaita raaka-aineita — karamellisoitua keksilevitettä, klassista red velvetiä ja makeita pyörteitä artesaanihillosta — kodikkaiksi herkuiksi, jotka tuovat iloa pöytääsi.”", "story.sig": "<b>Sara</b> Elintarviketieteilijä ja perustaja", "story.tag": "<b>140 g</b>käsin pyöritettyä taikinaa, joka kerta", "story.title": "Kodikkaiden<br>herkkujen <em>kemiaa.</em>", "strip.allergen": "Allergiatieto — useimmat keksit sisältävät vehnää, kananmunaa, pähkinöitä ja maitoa", "strip.bonus": "Ilmainen yllätyskeksi jokaista 8 keksiä kohden", "strip.free": "Ilmainen toimitus Turussa, Raisiossa ja Kaarinassa <span data-free>24,99 €</span> alkaen", "strip.lactose": "Laktoosittomia vaihtoehtoja teemme mielellämme tilauksesta — kerro erityistoiveissa", "sum.coupon": "Koodi {code} (−{pct} %)", "sum.free": "Ilmainen", "sum.total": "Yhteensä", "sum.treats": "Herkut", "tab.box": "Lajitelmalaatikot", "tab.brownie": "Browniet", "tab.cookie": "Täytekeksit", "toast.added": "Lisätty: {name}"}, sv:{"alt.caramel": "Caramel Gold-kakor med Biscoff-kräm", "alt.ruby": "Ruby Velvet Bliss-kakor brutna itu så att färskostfyllningen syns", "aria.addone": "Lägg till en {name}", "aria.lang": "Språk", "aria.remove": "Ta bort en {name}", "badge.bonus": "BONUS", "badge.vegan": "VEGANSK", "bonus.done": "Överraskningskakan är din ✦", "bonus.more": "{n} fyllda kakor till för en gratis överraskning", "bonus.more1": "1 fylld kaka till för en gratis överraskning", "box.h": "Din låda", "coupon.apply": "Använd", "coupon.bad": "Koden är inte giltig eller har gått ut.", "coupon.checking": "Kontrollerar…", "coupon.down": "Rabattkoder kan inte kontrolleras just nu. Nämn din kod i specialönskemålen.", "coupon.ok": "✓ {code} används: −{pct} %", "coupon.ph": "Rabattkod (valfri)", "coupon.remove": "Ta bort", "del.fee": "{fee} · gratis från {from}", "del.free": "Gratis ✦", "details.h": "Dina uppgifter", "doc.desc": "Velvet Crumbs: handgjorda fyllda gourmetkakor och brownies, bakade på förbeställning och levererade i Åbo, Reso och S:t Karins.", "doc.title": "Velvet Crumbs — Handgjorda fyllda kakor, Åbo", "f.addr": "Adress", "f.area": "Leveransområde", "f.date": "Önskat datum", "f.name": "Namn", "f.note": "Specialönskemål", "f.noteph": "Allergier, laktosfritt, byte av smaker, hälsning…", "f.phone": "Telefon / WhatsApp", "fact.bonus.d": "En <b>gratis kaka</b> för varje 8", "fact.bonus.t": "Överraskningsbonus", "fact.free.d": "På beställningar från <b data-free>24,99 €</b>", "fact.free.t": "Fri leverans", "fact.pre.d": "<b>100 %</b> hembakat", "fact.pre.t": "Endast förbeställning", "fineprint": "Inget debiteras här. Din förfrågan öppnar ett förifyllt meddelande; Sara bekräftar tillgänglighet, leverans och betalning personligen.", "float.review": "Se din låda <span class=\"arr\">→</span>", "foot.addr": "Kunnallissairaalantie 52A<br>20810 Åbo, Finland", "foot.area": "Åbo · Reso · S:t Karins<br>Gratis från <span data-free>24,99 €</span>", "foot.hq": "Kontakt och bageri", "foot.talk": "Prata med Sara", "foot.to": "Vi levererar till", "form.empty": "Lägg först minst en godsak i lådan.", "form.need": "Fyll i ditt namn och telefonnummer.", "form.opening": "Ditt meddelande öppnas — tryck bara på skicka.", "form.paused": "Beställningarna är pausade just nu. ", "hero.cta1": "Beställ din låda <span class=\"arr\">→</span>", "hero.cta2": "Upptäck smakerna", "hero.eyebrow": "Hemtrevliga mjuka godsaker · Åbo", "hero.l1": "Handgjort", "hero.l2": "med <em>kärlek.</em>", "hero.lede": "Smakens vetenskap möter hängivet hembak. Krispiga kanter, molnmjuk mitt och en smältande överraskning inuti — nybakat på beställning.", "in1.h": "Rullad för <em>hand.</em>", "in1.p": "140 g deg, formad en i taget och bakad den dag du bad om den.", "in2.h": "Bruten <em>itu.</em>", "in2.p": "En krispig, karamelliserad kant, en mjuk smula och en mitt som fortfarande drar sig när den är varm.", "in3.h": "Ett eget <em>hjärta.</em>", "in3.p": "Hasselnöt, kola, färskost eller sylt: varje smak gömmer sin egen fyllning.", "in4.cta": "Bygg din låda <span class=\"arr\">→</span>", "in4.h": "Packad <em>för dig.</em>", "in4.p": "Färskt packad och levererad runt Åbo, Reso och S:t Karins, eller klar att hämtas.", "inside.eyebrow": "Inuti varje kaka", "inside.loading": "BAKAR…", "items": "{n} varor", "items1": "1 vara", "legal.1": "© 2026 Velvet Crumbs. Handgjort med kärlek.", "legal.2": "De flesta kakorna innehåller vete, ägg, nötter och mjölk.", "load.pre": "FÖRVÄRMER", "load.ready": "KLAR", "m.delivery": "Leverans", "m.pickup": "Avhämtning", "m.pickupNote": "Gratis · Åbo", "menu.lede": "Fyllda kakor på cirka 140 g, mestadels veganska brownies och lådor gjorda för att delas. Allt bakas på beställning.", "menu.note": "Behöver du det laktosfritt eller vill du byta smaker i en låda? Berätta i specialönskemålen.", "menu.title": "Bageriets<br><em>meny.</em>", "mq.1": "Krispig <em>kant</em>", "mq.2": "Molnmjuk <em>mitt</em>", "mq.3": "En ljuvlig <em>överraskning</em> inuti", "msg.area": "Område", "msg.bonus": "(bonus)", "msg.collect": "Avhämtning i Åbo", "msg.coupon": "Rabattkod", "msg.date": "Önskat datum", "msg.delivery": "Leverans", "msg.free": "gratis", "msg.hi": "Hej Sara! Förbeställning från {name}.", "msg.phone": "Telefon", "msg.pickupFree": "Avhämtning: gratis", "msg.req": "Önskemål", "msg.subject": "Förbeställning — {name}", "msg.total": "Totalt", "msg.treats": "Godsaker", "nav.box": "Låda", "nav.cookies": "Kakorna", "nav.menu": "Meny", "nav.order": "Förbeställ", "nav.story": "Vår historia", "note.free": "Fri leverans i Åbo, Reso och S:t Karins", "note.pickup": "Avhämtning: Kunnallissairaalantie 52A, Åbo", "note.spend": "Handla för {amt} till för fri leverans", "order.lede": "Vi bakar endast på förbeställning. Bygg din låda och skicka förfrågan, så bekräftar Sara bakdag och leverans.", "order.title": "Beställ en<br><em>färsk bakning.</em>", "p1.h": "Kanten", "p1.p": "Karamelliserad och krispig, med ett ordentligt knäck.", "p2.h": "Smulan", "p2.p": "Molnmjuk rakt igenom, aldrig torr.", "p3.h": "Kärnan", "p3.p": "En smältande, ljuvlig överraskning i varenda en.", "pause.label": "Beställningar pausade", "price.every8": "för varje 8 kakor", "price.free": "Gratis", "ring.add": "Lägg i lådan +", "ring.eyebrow": "De fyllda kakorna", "ring.free": "Gratis för varje 8 ✦", "send.mail": "Skicka med e-post", "send.wa": "Skicka via WhatsApp <span class=\"arr\">→</span>", "ship.done": "Fri leverans ✦", "ship.more": "{amt} kvar till fri leverans", "size": "Storlek", "sizes": "<span>Browniestorlekar:</span><span><b>Storlek L</b> enskilda brownies</span><span><b>Storlek M</b> Ultimate Brownie Box</span><span><b>Storlek S</b> Party Mini Brownie Box</span>", "story.eyebrow": "Saras vision", "story.quote": "”Exakt bakvetenskap och förstklassiga råvaror — karamelliserat kexsmör, klassisk red velvet och söta virvlar av hantverkssylt — förvandlade till mysiga godsaker som sprider glädje vid ditt bord.”", "story.sig": "<b>Sara</b> Livsmedelsforskare och grundare", "story.tag": "<b>140 g</b>handrullad deg, varje gång", "story.title": "Kemin bakom<br><em>mysiga</em> sötsaker.", "strip.allergen": "Allergiinformation — de flesta kakorna innehåller vete, ägg, nötter och mjölk", "strip.bonus": "En gratis överraskningskaka för varje 8 kakor", "strip.free": "Fri leverans i Åbo, Reso och S:t Karins från <span data-free>24,99 €</span>", "strip.lactose": "Laktosfria alternativ bakar vi gärna på beställning — berätta i specialönskemålen", "sum.coupon": "Rabattkod {code} (−{pct} %)", "sum.free": "Gratis", "sum.total": "Totalt", "sum.treats": "Godsaker", "tab.box": "Blandade lådor", "tab.brownie": "Brownies", "tab.cookie": "Fyllda kakor", "toast.added": "Tillagd: {name}"}};
+for (const [k,[en,fi,sv]] of Object.entries({"aria.allergen": ["Allergen notice", "Allergiatieto", "Allergiinformation"], "aria.ring": ["Stuffed cookie flavours", "Täytekeksien maut", "Smaker på fyllda kakor"], "aria.inside": ["Inside a Velvet Crumbs cookie", "Velvet Crumbs -keksin sisällä", "Inuti en Velvet Crumbs-kaka"], "aria.method": ["Delivery or pick-up", "Toimitus tai nouto", "Leverans eller avhämtning"], "aria.coupon": ["Coupon code", "Alennuskoodi", "Rabattkod"], "aria.home": ["Velvet Crumbs home", "Velvet Crumbs etusivu", "Velvet Crumbs startsida"]})) { I18N.en[k]=en; I18N.fi[k]=fi; I18N.sv[k]=sv; }
+const I18N_META = {"fi": {"16 pcs": "16 kpl", "2 cookies + 2 brownies": "2 keksiä + 2 browniea", "20 pcs": "20 kpl", "25 mini brownies": "25 minibrowniea", "6 brownies": "6 browniea", "Single piece": "Yksittäinen pala"}, "sv": {"16 pcs": "16 st", "2 cookies + 2 brownies": "2 kakor + 2 brownies", "20 pcs": "20 st", "25 mini brownies": "25 minibrownies", "6 brownies": "6 brownies", "Single piece": "Enskild bit"}}, I18N_DESC = {"fi": {"b-biscoff": "Tahmea tummasuklaabrownie runsaan sulatetun Lotus Biscoff -levitekerroksen ja Biscoff-keksin alla.", "b-coco": "Samettista vegaanista valkosuklaalevitettä ja kookoshiutaleita mehevän tummasuklaapohjan päällä.", "b-hazel": "Mehevä vegaaninen tummasuklaapohja, päällä kermaista hasselpähkinälevitettä ja rapeita saksanpähkinöitä.", "b-oreo": "Erittäin mehevä kasvipohjainen brownie, jossa on pyörteitä vegaanista valkosuklaalevitettä ja reilusti murskattuja Oreo-keksejä.", "b-pist": "Täyteläinen tummasuklaabrownie, kruunattu pehmeällä pistaasilevitteellä ja rapeilla suolatuilla pistaaseilla. Sisältää maitoa.", "b-rasp": "Täyteläistä vegaanista tummaa suklaata, pehmeää valkosuklaalevitettä ja kirpeitä pakastekuivattuja vadelmia.", "caramel": "Karamellisoitu keksi valkosuklaarakeilla ja pehmeällä, tahmealla kinuskitäytteellä.", "carrot": "Porkkanakakun innoittama keksi paahdetuilla saksanpähkinöillä ja miedosti maustetulla tuorejuustotäytteellä.", "choc": "Täyteläinen suklaakeksi runsailla suklaapaloilla ja tahmealla hasselpähkinä-kaakaotäytteellä.", "funfetti": "Värikäs syntymäpäiväkakkuherkku rapeilla Smarties-karkeilla ja sulavalla maitosuklaaytimellä. Kaupan päälle jokaista 8 keksiä kohden.", "hazel": "Klassinen keksitaikina suklaarakeilla ja pehmeällä hasselpähkinälevitetäytteellä.", "jam": "Suklaakeksi, jonka täytteenä on pehmeää tuorejuustoa ja hilloa, viimeistelty vadelmahillolla.", "peanut": "Paahdettuja maapähkinöitä, valkoista ja tummaa suklaata sekä täyteläinen maapähkinävoitäyte.", "ruby": "Pehmeä punainen keksitaikina valkosuklaarakeilla ja runsaalla tuorejuustotäytteellä keskellä.", "x-duo": "Kaksi isoa 140 g:n keksiä ja kaksi keskikokoista brownieta haluamillasi mauilla.", "x-mini16": "16 pehmeää minikeksiä (45 g): neljä kutakin makua Chocolate Indulgence, Hazelnut Chip, Caramel Gold ja Ruby Velvet.", "x-mix20": "10 minibrownieta ja 10 minikeksiä tunnusmakujen yllätyssekoituksena.", "x-party": "25 suupalan kokoista minibrownieta tunnusmakujen lajitelmana. Täydellinen syntymäpäiville ja toimiston juhliin.", "x-ult": "Keskikokoinen pala kaikkia kuutta tunnusbrownieta: Biscoff, hasselpähkinä & saksanpähkinä, pistaasi, kookos, vadelma ja Oreo."}, "sv": {"b-biscoff": "En kladdig brownie av mörk choklad under ett generöst lager smält Lotus Biscoff-kräm och ett Biscoff-kex.", "b-coco": "Sammetslen vegansk vit chokladkräm och kokosflingor ovanpå en kladdig botten av mörk choklad.", "b-hazel": "En kladdig vegansk botten av mörk choklad toppad med krämig hasselnötskräm och krispiga valnötter.", "b-oreo": "Extra kladdig växtbaserad brownie med virvlar av vegansk vit chokladkräm och massor av krossade Oreo-kex.", "b-pist": "Fyllig brownie av mörk choklad, krönt med len pistagekräm och krispiga saltade pistaschnötter. Innehåller mjölk.", "b-rasp": "Fyllig vegansk mörk choklad med len vit chokladkräm och syrliga frystorkade hallon.", "caramel": "En karamelliserad kexkaka med vita chokladbitar och en mjuk, kladdig kolafyllning.", "carrot": "En kaka inspirerad av morotskaka, med rostade valnötter och en milt kryddad färskostfyllning.", "choc": "En fyllig chokladkaka med massor av chokladbitar och en kladdig fyllning av hasselnöt och kakao.", "funfetti": "En färgglad födelsedagstårtsgodsak med krispiga Smarties och en smältande kärna av mjölkchoklad. Ingår gratis för varje 8 kakor.", "hazel": "Klassisk kakdeg med chokladbitar och en mjuk fyllning av hasselnötskräm.", "jam": "En chokladkaka fylld med mjuk färskost och sylt, toppad med hallonsylt.", "peanut": "Rostade jordnötter, vit och mörk choklad och en fyllig jordnötssmörsfyllning.", "ruby": "Mjuk röd kakdeg med vita chokladbitar och en fyllig färskostfyllning i mitten.", "x-duo": "Två stora kakor på 140 g och två medelstora brownies i de smaker du väljer.", "x-mini16": "16 mjuka minikakor (45 g): fyra var av Chocolate Indulgence, Hazelnut Chip, Caramel Gold och Ruby Velvet.", "x-mix20": "10 minibrownies och 10 minikakor i en överraskande blandning av signatursmaker.", "x-party": "25 minibrownies i munsbitsstorlek i ett urval av signatursmaker. Perfekt för födelsedagar och kontorsfester.", "x-ult": "En medelstor bit av alla sex signaturbrownies: Biscoff, hasselnöt & valnöt, pistage, kokos, hallon och Oreo."}};
+const LANGS = ['en','fi','sv'];
+let LANG = (() => {
+  const q = new URLSearchParams(location.search).get('lang');
+  if (LANGS.includes(q)) return q;
+  try { const s = localStorage.getItem('vcLang'); if (LANGS.includes(s)) return s; } catch(e) {}
+  const nav = (navigator.languages || [navigator.language || 'en']).map(l => String(l).slice(0,2).toLowerCase());
+  return nav.find(l => LANGS.includes(l)) || 'en';
+})();
+function t(key, vars){
+  let v = (I18N[LANG] && I18N[LANG][key]) ?? I18N.en[key] ?? key;
+  if (vars) v = v.replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m);
+  return v;
+}
+const iDesc = it => (I18N_DESC[LANG] && I18N_DESC[LANG][it.id]) || it.desc;
+const iMeta = it => (I18N_META[LANG] && I18N_META[LANG][it.meta]) || it.meta;
+function applyLang(){
+  document.documentElement.lang = LANG;
+  document.title = t('doc.title');
+  document.querySelector('meta[name=description]').content = t('doc.desc');
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
+  ['placeholder','alt','aria-label'].forEach(a => document.querySelectorAll(`[data-i18n-${a}]`).forEach(el => el.setAttribute(a, t(el.getAttribute(`data-i18n-${a}`)))));
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === LANG));
+  fillFree();
+}
+function fillFree(){ const f = euro(FREE_SHIP); document.querySelectorAll('[data-free]').forEach(el => el.textContent = f); }
+function setLang(l){
+  if (!LANGS.includes(l) || l === LANG) return;
+  LANG = l; try { localStorage.setItem('vcLang', l); } catch(e) {}
+  const u = new URL(location.href); u.searchParams.delete('lang'); history.replaceState(null, '', u);
+  applyLang();
+  const cat = document.querySelector('#tabs [aria-selected="true"]')?.dataset.cat || 'cookie';
+  renderGrid(cat); document.querySelectorAll('#grid .card').forEach(c => c.classList.add('in'));
+  if (typeof ring !== 'undefined' && ring && ring.relabel) ring.relabel();
+  if (store.coupon) couponState(t('coupon.ok', {code:store.coupon.code, pct:store.coupon.percent}) + ` <button type="button" id="cRemove">${t('coupon.remove')}</button>`, 'ok');
+  if (store.paused) document.getElementById('pausedNote').textContent = t('form.paused') + store.message;
+  document.getElementById('formMsg').textContent = '';
+  layoutTop && layoutTop();
+}
+document.querySelector('.lang').addEventListener('click', e => { const b = e.target.closest('[data-lang]'); if (b) setLang(b.dataset.lang); });
+
 const byId = Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 const COOKIES = ITEMS.filter(i=>i.cat==='cookie');
 const cart = {};
@@ -607,7 +670,7 @@ const euro = n => n.toFixed(2).replace('.', ',') + ' €';
 function add(id, d=1){
   cart[id] = Math.max(0,(cart[id]||0)+d);
   if (!cart[id]) delete cart[id];
-  if (d>0) toast(`Added ${byId[id].name}`);
+  if (d>0) toast(t('toast.added',{name:byId[id].name}));
   renderCart();
 }
 function totals(){
@@ -624,31 +687,31 @@ function renderCart(){
   const {n, cookies, sub, disc, after, pickup, free, fee, total, bonus} = totals();
   document.querySelectorAll('.qty').forEach(q => { const v=cart[q.dataset.id]||0; q.querySelector('output').textContent=v; q.classList.toggle('has',v>0); });
   const ids = Object.keys(cart);
-  document.getElementById('lines').innerHTML = ids.length ? ids.map(id=>{const it=byId[id];return `<li><span class="l"><img src="${it.img}" alt=""><span><b>${cart[id]}×</b> ${it.name}${it.size?` <small style="color:var(--gold)">· Size ${it.size}</small>`:''}</span></span><span>${euro(cart[id]*it.price)}</span></li>`}).join('')
-    + (bonus ? `<li class="gift"><span class="l"><img src="img/funfetti_surprise.jpg" alt=""><span><b>${bonus}×</b> Funfetti Surprise</span></span><span>Free</span></li>` : '')
+  document.getElementById('lines').innerHTML = ids.length ? ids.map(id=>{const it=byId[id];return `<li><span class="l"><img src="${it.img}" alt=""><span><b>${cart[id]}×</b> ${it.name}${it.size?` <small style="color:var(--gold)">· ${t('size')} ${it.size}</small>`:''}</span></span><span>${euro(cart[id]*it.price)}</span></li>`}).join('')
+    + (bonus ? `<li class="gift"><span class="l"><img src="img/funfetti_surprise.jpg" alt=""><span><b>${bonus}×</b> Funfetti Surprise</span></span><span>${t('sum.free')}</span></li>` : '')
     : '<li class="empty">Your box is waiting for its first treat.</li>';
   const r = cookies % BONUS_EVERY, done = cookies>0 && r===0;
-  document.getElementById('mBonusTxt').textContent = done ? 'Surprise cookie unlocked ✦' : `${BONUS_EVERY-r} more stuffed cookie${BONUS_EVERY-r===1?'':'s'} for a free surprise`;
+  document.getElementById('mBonusTxt').textContent = done ? t('bonus.done') : (BONUS_EVERY-r===1 ? t('bonus.more1') : t('bonus.more',{n:BONUS_EVERY-r}));
   document.getElementById('mBonusN').textContent = `${done?BONUS_EVERY:r} / ${BONUS_EVERY}`;
   document.querySelector('#mBonus i').style.width = (done?100:r/BONUS_EVERY*100)+'%';
   document.getElementById('mBonus').classList.toggle('ok', done);
   const $ = id => document.getElementById(id);
-  $('mShipTxt').textContent = free ? 'Free delivery unlocked ✦' : `${euro(FREE_SHIP-after)} more for free delivery`;
+  $('mShipTxt').textContent = free ? t('ship.done') : t('ship.more',{amt:euro(FREE_SHIP-after)});
   $('mShipN').textContent = `${euro(after)} / ${euro(FREE_SHIP)}`;
   document.querySelector('#mShip i').style.width = Math.min(100, after/FREE_SHIP*100)+'%';
   $('mShip').classList.toggle('ok', free);
-  $('delPrice').textContent = free ? 'Free ✦' : `${euro(DELIVERY_FEE)} · free from ${euro(FREE_SHIP)}`;
+  $('delPrice').textContent = free ? t('del.free') : t('del.fee',{fee:euro(DELIVERY_FEE), from:euro(FREE_SHIP)});
   $('delPrice').classList.toggle('free', free);
   $('sSub').textContent = euro(sub);
   $('sDiscRow').hidden = !disc;
-  if (disc){ $('sDiscLbl').textContent = `Coupon ${store.coupon.code} (−${store.coupon.percent}%)`; $('sDisc').textContent = '−'+euro(disc); }
-  $('sDelLbl').textContent = pickup ? 'Pick-up' : 'Delivery';
-  $('sDel').textContent = (pickup || free || !n) ? 'Free' : euro(fee);
+  if (disc){ $('sDiscLbl').textContent = t('sum.coupon',{code:store.coupon.code, pct:store.coupon.percent}); $('sDisc').textContent = '−'+euro(disc); }
+  $('sDelLbl').textContent = pickup ? t('m.pickup') : t('m.delivery');
+  $('sDel').textContent = (pickup || free || !n) ? t('sum.free') : euro(fee);
   $('total').textContent = euro(total);
-  $('shipNote').textContent = pickup ? 'Pick-up from Kunnallissairaalantie 52A, Turku' : free ? 'Free delivery in Turku, Raisio & Kaarina' : `Spend ${euro(FREE_SHIP-after)} more for free delivery`;
+  $('shipNote').textContent = pickup ? t('note.pickup') : free ? t('note.free') : t('note.spend',{amt:euro(FREE_SHIP-after)});
   $('areaField').hidden = $('addrField').hidden = pickup;
   $('navCount').textContent = n;
-  $('floatTxt').textContent = `${n} item${n===1?'':'s'} · ${euro(total)}`;
+  $('floatTxt').textContent = `${n===1 ? t('items1') : t('items',{n})} · ${euro(total)}`;
   updateFloat();
 }
 function updateFloat(){
@@ -669,15 +732,15 @@ function renderGrid(cat){
     <article class="card rv">
       <div class="in">
         <div class="pic"><img src="${it.img}" alt="${it.name}" loading="lazy">
-          ${it.bonus?'<span class="badge">BONUS</span>':it.vegan?'<span class="badge vegan">VEGAN</span>':''}
+          ${it.bonus?`<span class="badge">${t('badge.bonus')}</span>`:it.vegan?`<span class="badge vegan">${t('badge.vegan')}</span>`:''}
           <div class="glare"></div></div>
         <div class="body">
           <h3>${it.name}</h3>
-          <div class="meta">${it.meta}</div>${it.size?`<div class="size">Size: <b>${it.size}</b></div>`:''}
-          <p>${it.desc}</p>
+          <div class="meta">${iMeta(it)}</div>${it.size?`<div class="size">${t('size')}: <b>${it.size}</b></div>`:''}
+          <p>${iDesc(it)}</p>
           <div class="foot">
-            <div class="price">${it.bonus?'<span class="now">Free</span><s>with every 8</s>':`<span class="now">${euro(it.price)}</span><s>${euro(it.was)}</s>`}</div>
-            ${it.bonus?'':`<div class="qty" data-id="${it.id}"><button type="button" data-d="-1" aria-label="Remove one ${it.name}">−</button><output>${cart[it.id]||0}</output><button type="button" data-d="1" aria-label="Add one ${it.name}">+</button></div>`}
+            <div class="price">${it.bonus?`<span class="now">${t('price.free')}</span><s>${t('price.every8')}</s>`:`<span class="now">${euro(it.price)}</span><s>${euro(it.was)}</s>`}</div>
+            ${it.bonus?'':`<div class="qty" data-id="${it.id}"><button type="button" data-d="-1" aria-label="${t('aria.remove',{name:it.name})}">−</button><output>${cart[it.id]||0}</output><button type="button" data-d="1" aria-label="${t('aria.addone',{name:it.name})}">+</button></div>`}
           </div>
         </div>
       </div>
@@ -708,23 +771,23 @@ form.querySelectorAll('[data-via]').forEach(b => b.addEventListener('click', () 
 form.addEventListener('submit', e => {
   e.preventDefault();
   const msg = document.getElementById('formMsg'), {n, sub, disc, pickup, fee, total, bonus} = totals();
-  if (store.paused){ msg.textContent = 'Orders are paused right now. ' + store.message; return; }
+  if (store.paused){ msg.textContent = t('form.paused') + store.message; return; }
   const name=fName.value.trim(), phone=fPhone.value.trim();
-  if (!n){ msg.textContent='Add at least one treat to your box first.'; document.getElementById('menu').scrollIntoView({behavior:'smooth'}); return; }
-  if (!name || !phone){ msg.textContent='Please add your name and phone number.'; (name?fPhone:fName).focus(); return; }
-  const body = [`Hi Sara! Pre-order request from ${name}.`, '',
-    ...Object.keys(cart).map(id=>`• ${cart[id]} × ${byId[id].name}${byId[id].size?` (Size ${byId[id].size})`:''}`),
-    ...(bonus?[`• ${bonus} × Funfetti Surprise (bonus)`]:[]), '',
-    `Treats: ${euro(sub)}`,
-    ...(disc?[`Coupon ${store.coupon.code} (−${store.coupon.percent}%): −${euro(disc)}`]:[]),
-    pickup ? 'Pick-up: free' : `Delivery: ${fee?euro(fee):'free'}`,
-    `Total: ${euro(total)}`,
-    pickup ? 'Collection: pick-up in Turku' : `Area: ${fArea.value}${fAddr.value?' — '+fAddr.value:''}`,
-    fDate.value?`Preferred date: ${fDate.value}`:'', `Phone: ${phone}`, fNote.value?`Requests: ${fNote.value}`:''
+  if (!n){ msg.textContent=t('form.empty'); document.getElementById('menu').scrollIntoView({behavior:'smooth'}); return; }
+  if (!name || !phone){ msg.textContent=t('form.need'); (name?fPhone:fName).focus(); return; }
+  const body = [t('msg.hi',{name}), '',
+    ...Object.keys(cart).map(id=>`• ${cart[id]} × ${byId[id].name}${byId[id].size?` (${t('size')} ${byId[id].size})`:''}`),
+    ...(bonus?[`• ${bonus} × Funfetti Surprise ${t('msg.bonus')}`]:[]), '',
+    `${t('msg.treats')}: ${euro(sub)}`,
+    ...(disc?[`${t('msg.coupon')} ${store.coupon.code} (−${store.coupon.percent} %): −${euro(disc)}`]:[]),
+    pickup ? t('msg.pickupFree') : `${t('msg.delivery')}: ${fee?euro(fee):t('msg.free')}`,
+    `${t('msg.total')}: ${euro(total)}`,
+    pickup ? t('msg.collect') : `${t('msg.area')}: ${fArea.value}${fAddr.value?' — '+fAddr.value:''}`,
+    fDate.value?`${t('msg.date')}: ${fDate.value}`:'', `${t('msg.phone')}: ${phone}`, fNote.value?`${t('msg.req')}: ${fNote.value}`:''
   ].filter(Boolean).join('\n');
   const url = via==='wa' ? `https://wa.me/358413170359?text=${encodeURIComponent(body)}`
-    : `mailto:velvetcrumbs.fi@gmail.com?subject=${encodeURIComponent('Pre-order request — '+name)}&body=${encodeURIComponent(body)}`;
-  msg.textContent = 'Opening your message — just press send.';
+    : `mailto:velvetcrumbs.fi@gmail.com?subject=${encodeURIComponent(t('msg.subject',{name}))}&body=${encodeURIComponent(body)}`;
+  msg.textContent = t('form.opening');
   window.open(url, '_blank');
 });
 
@@ -790,10 +853,9 @@ function applyStatus(st){
   if (typeof st.deliveryFee === 'number') DELIVERY_FEE = st.deliveryFee;
   document.getElementById('pauseBar').hidden = !store.paused;
   document.getElementById('pauseMsg').textContent = store.message;
-  document.getElementById('pausedNote').textContent = 'Orders are paused right now. ' + store.message;
+  document.getElementById('pausedNote').textContent = t('form.paused') + store.message;
   document.body.classList.toggle('is-paused', store.paused);
-  const f = FREE_SHIP.toFixed(2).replace('.',',')+' €';
-  document.querySelectorAll('[data-free]').forEach(el => el.textContent = f);
+  fillFree();
   layoutTop(); renderCart();
 }
 async function loadStatus(){
@@ -816,14 +878,14 @@ document.getElementById('couponForm').addEventListener('submit', async e => {
   e.preventDefault();
   const code = cIn.value.trim().toUpperCase();
   if (!code){ store.coupon = null; couponState(''); renderCart(); return; }
-  couponState('Checking…');
+  couponState(t('coupon.checking'));
   try {
     const r = await fetch('/api/coupon', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({code})});
     if (!r.ok) throw 0;
     const j = await r.json();
-    if (j.ok){ store.coupon = {code:j.code, percent:j.percent}; couponState(`✓ ${j.code} applied: ${j.percent}% off <button type="button" id="cRemove">Remove</button>`, 'ok'); }
-    else { store.coupon = null; couponState('That code isn\'t valid or has expired.', 'bad'); }
-  } catch(err){ store.coupon = null; couponState('Coupons can\'t be checked right now. Mention your code in special requests.', 'bad'); }
+    if (j.ok){ store.coupon = {code:j.code, percent:j.percent}; couponState(t('coupon.ok',{code:j.code, pct:j.percent}) + ` <button type="button" id="cRemove">${t('coupon.remove')}</button>`, 'ok'); }
+    else { store.coupon = null; couponState(t('coupon.bad'), 'bad'); }
+  } catch(err){ store.coupon = null; couponState(t('coupon.down'), 'bad'); }
   renderCart();
 });
 cMsg.addEventListener('click', e => { if (e.target.id==='cRemove'){ store.coupon=null; cIn.value=''; couponState(''); renderCart(); } });
@@ -832,6 +894,7 @@ cMsg.addEventListener('click', e => { if (e.target.id==='cRemove'){ store.coupon
    UI MOTION
    ========================================================= */
 document.querySelectorAll('.rv').forEach(el => io.observe(el));
+applyLang();
 renderGrid('cookie');
 
 const nav = document.getElementById('nav'), cursor = document.getElementById('cursor');
@@ -983,15 +1046,16 @@ const ring = hasGL && (function(){
     elName.querySelectorAll('span').forEach(o => { o.classList.add('out'); setTimeout(()=>o.remove(), 800); });
     const s = document.createElement('span'); s.className = 'pre'; s.textContent = it.name; elName.appendChild(s);
     s.getBoundingClientRect(); s.classList.remove('pre');
-    elDesc.textContent = it.desc;
-    elPrice.innerHTML = it.bonus ? '<span class="now">Free</span><s>with every 8</s>' : `<span class="now">${euro(it.price)}</span><s>${euro(it.was)}</s>`;
-    elAdd.textContent = it.bonus ? 'Free with every 8 ✦' : 'Add to box +';
+    elDesc.textContent = iDesc(it);
+    elPrice.innerHTML = it.bonus ? `<span class="now">${t('price.free')}</span><s>${t('price.every8')}</s>` : `<span class="now">${euro(it.price)}</span><s>${euro(it.was)}</s>`;
+    elAdd.textContent = it.bonus ? t('ring.free') : t('ring.add');
     elAdd.classList.toggle('gift', !!it.bonus);
     elAdd.dataset.id = it.bonus ? '' : it.id;
   }
   elAdd.addEventListener('click', () => elAdd.dataset.id && add(elAdd.dataset.id));
   show(0);
   return {
+    relabel(){ const i = shown; shown = -1; show(Math.max(0, i)); },
     resize(){
       const w = innerWidth, h = innerHeight, mobile = w < 700;
       renderer.setSize(w, h, false); cam.aspect = w/h;
@@ -1048,7 +1112,7 @@ let started = false;
 function begin(){
   if (started) return; started = true;
   hero && hero.start(); ring && ring.start();
-  bar.style.width = '100%'; pct.textContent = 'READY · 100%';
+  bar.style.width = '100%'; pct.textContent = t('load.ready') + ' · 100%';
   setTimeout(() => {
     document.getElementById('loader').classList.add('done'); document.body.classList.add('ready');
     document.querySelectorAll('.hero .rv').forEach(el => el.classList.add('in'));
@@ -1056,7 +1120,7 @@ function begin(){
   requestAnimationFrame(loop);
 }
 if (manager){
-  manager.onProgress = (u, a, b) => { const p = Math.round(a/b*100); bar.style.width = p+'%'; pct.textContent = `PREHEATING · ${p}%`; };
+  manager.onProgress = (u, a, b) => { const p = Math.round(a/b*100); bar.style.width = p+'%'; pct.textContent = `${t('load.pre')} · ${p}%`; };
   manager.onLoad = begin;
 } else begin();
 setTimeout(() => { begin(); hero && hero.start(); ring && ring.start(); }, 6000); // never hold visitors on the loader
