@@ -3,3 +3,5 @@ OWNER-PASSWORD.txt
 velvet-crumbs-standalone.html
 .DS_Store
 __pycache__/
+.wrangler/
+node_modules/
