@@ -1,0 +1,16 @@
+.git
+.gitignore
+.nojekyll
+.assetsignore
+.wrangler
+node_modules
+functions
+worker.js
+wrangler.jsonc
+server.py
+tools
+data
+OWNER-PASSWORD.txt
+README.md
+CLOUDFLARE.md
+velvet-crumbs-standalone.html
