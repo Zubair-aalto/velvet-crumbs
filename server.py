@@ -31,7 +31,7 @@ DEFAULTS = {
     'paused': False,
     'message': 'We are taking a short baking break. New orders open again soon. Thank you for your patience!',
     'freeFrom': 24.99,
-    'deliveryFee': 3.90,
+    'deliveryFee': 5.00,
     'coupons': [],   # [{code, percent, active}]
 }
 SESSION_TTL = 12 * 3600

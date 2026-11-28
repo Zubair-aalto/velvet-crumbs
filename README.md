@@ -17,7 +17,7 @@ On first start, the server creates a random owner password and saves it in `OWNE
 The owner panel controls:
 
 - **Pause orders.** Shows a banner with your message across the top of the site and switches off the send buttons.
-- **Delivery.** Delivery is free from the threshold (default 24,99 €, checked after any coupon). Below it, the delivery fee is added (default 3,90 €). Pick-up is always free.
+- **Delivery.** Delivery is free from the threshold (default 24,99 €, checked after any coupon). Below it, the delivery fee is added (default 5,00 €). Pick-up is always free.
 - **Coupons.** Each coupon has a code, a percentage off the total, and an on/off switch.
 
 Settings are saved in `data/settings.json` and the password hash in `data/owner.json`. Neither file is ever served to visitors.
